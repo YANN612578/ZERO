@@ -1,0 +1,5 @@
+serial_node:
+  ros__parameters:
+    port: "/dev/ttyUSB0"
+    baudrate: 115200
+    read_period_ms: 10
