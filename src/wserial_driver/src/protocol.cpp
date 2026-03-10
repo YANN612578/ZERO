@@ -1,4 +1,4 @@
-#include "../include/protocol.hpp"
+#include "protocol.hpp"
 
 namespace serial {
 int16_t angleToInt16(float angle) {

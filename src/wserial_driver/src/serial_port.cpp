@@ -1,4 +1,5 @@
-#include "../include/serial_port.hpp"
+#include "serial_port.hpp"
+
 #include <fcntl.h>
 #include <termios.h>
 #include <unistd.h>
@@ -12,28 +13,27 @@ namespace serial {
 namespace {
 speed_t transBaud(int baudrate) {
   switch (baudrate) {
-  case 9600:
-    return B9600;
-  case 19200:
-    return B19200;
-  case 38400:
-    return B38400;
-  case 57600:
-    return B57600;
-  case 115200:
-    return B115200;
-  case 230400:
-    return B230400;
-  default:
-    return B115200;
+    case 9600:
+      return B9600;
+    case 19200:
+      return B19200;
+    case 38400:
+      return B38400;
+    case 57600:
+      return B57600;
+    case 115200:
+      return B115200;
+    case 230400:
+      return B230400;
+    default:
+      return B115200;
   }
 }
-} // namespace
+}  // namespace
 
 SerialPort::~SerialPort() { closePort(); }
 //打开串口
 bool SerialPort::openPort(const std::string &device, int baudrate) {
-
   fd_ = open(device.c_str(), O_RDWR | O_NOCTTY | O_NONBLOCK);
   //检查是否打开
   if (fd_ < 0) {
@@ -46,7 +46,16 @@ bool SerialPort::openPort(const std::string &device, int baudrate) {
     return false;
   }
   return true;
+}void SerialPort::closePort()
+{
+    if (fd_ >= 0)
+    {
+        close(fd_);
+        fd_ = -1;
+    }
 }
+
+
 
 bool SerialPort::configurePort(int baudrate) {
   struct termios tty {};
@@ -59,12 +68,12 @@ bool SerialPort::configurePort(int baudrate) {
   cfsetispeed(&tty, transBaud(baudrate));
   cfsetospeed(&tty, transBaud(baudrate));
 
-  tty.c_cflag &= ~PARENB; // no parity，关闭奇偶校验，即8N1的N
-  tty.c_cflag &= ~CSTOPB; //清除使用 2 个停止位,表示：使用 1 个停止位
+  tty.c_cflag &= ~PARENB;  // no parity，关闭奇偶校验，即8N1的N
+  tty.c_cflag &= ~CSTOPB;  //清除使用 2 个停止位,表示：使用 1 个停止位
   tty.c_cflag &=
-      ~CSIZE; //先把原来关于“数据位长度”的那几位清空，防止和后面的设置冲突
+      ~CSIZE;  //先把原来关于“数据位长度”的那几位清空，防止和后面的设置冲突
 
-  tty.c_cflag |= CS8; // 8bit
+  tty.c_cflag |= CS8;  // 8bit
   tty.c_cflag |= CREAD | CLOCAL;
   //开启接收功能，如果不设置，串口可能不能正常接收数据
   //不去管什么载波检测、调制解调器状态这些，把串口当普通本地设备用，忽略 modem
@@ -72,11 +81,11 @@ bool SerialPort::configurePort(int baudrate) {
 
   tty.c_lflag = 0;
   //关闭规范模式、回显、信号处理等高级终端功能，也就是把串口设置成原始模式的一部分
-  tty.c_oflag = 0; //发送出去的数据不要经过额外加工，原样输出
-  tty.c_iflag = 0; //接收到的数据不要做特殊解释，原样接收
+  tty.c_oflag = 0;  //发送出去的数据不要经过额外加工，原样输出
+  tty.c_iflag = 0;  //接收到的数据不要做特殊解释，原样接收
 
   tty.c_cc[VMIN] = 0;
-  tty.c_cc[VTIME] = 0; //无超时等待
+  tty.c_cc[VTIME] = 0;  //无超时等待
   //非阻塞式立即返回
   // 也就是调用 read(fd_, buf, len) 时：
   // 如果当前串口缓冲区里有数据，就返回实际读到的字节数
@@ -117,4 +126,4 @@ std::vector<uint8_t> SerialPort::readExist() {
   }
   return output;
 }
-} // namespace serial
+}  // namespace serial
