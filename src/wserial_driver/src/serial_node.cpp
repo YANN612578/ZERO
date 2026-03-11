@@ -14,7 +14,7 @@ using namespace std::chrono_literals;
 
 class SerialNode : public rclcpp::Node {
  public:
-  SerialNode() : Node("Serial_Node") {
+  SerialNode() : Node("serial_node") {
     this->declare_parameter("port", "/dev/ttyUSB0");
     this->declare_parameter("baudrate", 115200);
     this->declare_parameter("read_port_period_ms", 10);
