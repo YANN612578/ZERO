@@ -1,0 +1,19 @@
+camera_node:
+  ros__parameters:
+    device_path: "/dev/v4l/by-id/usb-icSpring_icspring_camera-video-index0"
+    width: 640
+    height: 480
+    fps: 30
+
+    pixel_format: "YUYV"
+    frame_id: "camera_frame"
+
+    auto_exposure: 1
+    exposure: 180.0
+    brightness: 0.0
+    contrast: 30.0
+    gain: 0.0
+    wb_temp: 4500.0
+    saturation: 60.0
+    camera_matrix: 739.4480695392116, 0, 295.0670168950066, 0, 744.0264865136934, 244.4314758868873, 0, 0, 1
+    dist_coeffs: -0.142023397050296, 0.5920258772457513, 0.004457687255392594, -0.01479104208177538, -2.477275883708455
