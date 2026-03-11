@@ -73,11 +73,12 @@ class SerialNode : public rclcpp::Node {
     msg.yaw = result->yaw;
     msg.pitch = result->pitch;
     msg.tracking = true;
+    msg.header.stamp = this->now();
 
     gimbal_state_pub->publish(msg);
     RCLCPP_INFO(this->get_logger(),
-                "Receive Gimbal State: yaw = %.2f, pitch = %.2f", msg.yaw,
-                msg.pitch);
+                "Receive Gimbal State: yaw = %.2f, pitch = %.2f, stamp: %.8f", msg.yaw,
+                msg.pitch, msg.header.stamp);
   }
 
   //成员变量
