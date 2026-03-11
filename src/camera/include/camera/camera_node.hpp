@@ -5,7 +5,6 @@
 #include <vector>
 
 #include "rclcpp/rclcpp.hpp"
-#include "sensor_msgs/msg/camera_info.hpp"
 #include "sensor_msgs/msg/image.hpp"
 
 class cameraNode : public rclcpp::Node {
@@ -14,27 +13,34 @@ class cameraNode : public rclcpp::Node {
   ~cameraNode();
 
  private:
-  void declareParameters();
-  void getParameters();
-  bool openCamera();
-  void setupCameraInfo();
-  void timerCallback();
+  void declareParameters();  //声明节点参数
+  void getParameters();      //从yaml中读取真正参数
+  bool openCamera();         //判断是否打开相机
+  void timerCallback();      //定时器
 
  private:
   std::string device;
+  std::string pixel_format;
   int width;
   int height;
   int fps;
-  //   std::string frame_id;
+
+  int auto_exposure;
+  double exposure;
+  double brightness;
+  double contrast;
+  double gain;
+  double wb_temp;
+  double saturation;
+
+  std::string frame_id;
 
   std::vector<double> camera_matrix;
   std::vector<double> dist_coeffs;
 
   cv::VideoCapture cap;
 
-  rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr cameraInfo_pub;
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr img_pub;
-  sensor_msgs::msg::CameraInfo cameraInfo;
 
   rclcpp::TimerBase::SharedPtr timer;
 };
