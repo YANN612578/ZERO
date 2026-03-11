@@ -126,7 +126,7 @@ build/
 *.max
 
 #vscode配置文件
-.vscode/*
+.vscode/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json

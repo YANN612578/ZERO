@@ -4,7 +4,7 @@ from ament_index_python.packages import get_package_share_directory
 import os
 
 def generate_launch_description():
-    pkg_dir = get_package_share_directory('rm_serial_driver')
+    pkg_dir = get_package_share_directory('wserial_driver')
     param_file = os.path.join(pkg_dir, 'config', 'serial.yaml')
 
     return LaunchDescription([
