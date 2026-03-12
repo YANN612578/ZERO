@@ -23,9 +23,7 @@ cameraNode::cameraNode() : Node("camera_node") {
   RCLCPP_INFO(this->get_logger(), "USB camera node started.");
 }
 
-cameraNode::~cameraNode()
-{
-};
+cameraNode::~cameraNode(){};
 
 void cameraNode::declareParameters() {
   this->declare_parameter<std::string>("device", "");
@@ -144,23 +142,23 @@ bool cameraNode::openCamera() {
 
   double actual_fourcc = cap.get(cv::CAP_PROP_FOURCC);
   char fourcc_str[] = {
-        static_cast<char>(static_cast<int>(actual_fourcc) & 0xFF),
-        static_cast<char>((static_cast<int>(actual_fourcc) >> 8) & 0xFF),
-        static_cast<char>((static_cast<int>(actual_fourcc) >> 16) & 0xFF),
-        static_cast<char>((static_cast<int>(actual_fourcc) >> 24) & 0xFF),
-        '\0'
-    };
-
-  RCLCPP_INFO(
-      this->get_logger(),
-      "Camera opened. Requested: %dx%d @ %d fps, Actual: %.0fx%.0f @ %.2f fps, format=%s",
-      width, height, fps, actual_width, actual_height, actual_fps, fourcc_str);
+      static_cast<char>(static_cast<int>(actual_fourcc) & 0xFF),
+      static_cast<char>((static_cast<int>(actual_fourcc) >> 8) & 0xFF),
+      static_cast<char>((static_cast<int>(actual_fourcc) >> 16) & 0xFF),
+      static_cast<char>((static_cast<int>(actual_fourcc) >> 24) & 0xFF), '\0'};
 
   RCLCPP_INFO(this->get_logger(),
-              "Camera controls: auto_exposure =%.2f, exposure =%.2f, "
-              "brightness =%.2f, contrast =%.2f, gain =%.2f, saturation =%.2f",
+              "Camera opened. Requested: %dx%d @ %d fps, Actual: %.0fx%.0f @ "
+              "%.2f fps, format=%s",
+              width, height, fps, actual_width, actual_height, actual_fps,
+              fourcc_str);
+
+  RCLCPP_INFO(this->get_logger(),
+              "Camera controls: auto_exposure = %.2f, exposure = %.2f, "
+              "brightness = %.2f, contrast = %.2f, gain = %.2f, "
+              "wb_temp = %.2f, saturation = %.2f",
               actual_auto_exposure, actual_exposure, actual_brightness,
-              actual_contrast, actual_gain);
+              actual_contrast, actual_gain, actual_wb_temp, actual_saturation);
   return true;
 }  //判断是否打开相机
 void cameraNode::timerCallback() {

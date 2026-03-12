@@ -6,11 +6,10 @@
 
 #include "interfaces/msg/gimbal_state.hpp"
 #include "interfaces/msg/target.hpp"
-#include "rclcpp/rclcpp.hpp"
 #include "protocol.hpp"
+#include "rclcpp/rclcpp.hpp"
 #include "serial_port.hpp"
 #include "std_msgs/msg/header.hpp"
-
 
 using namespace std::chrono_literals;
 
@@ -78,9 +77,10 @@ class SerialNode : public rclcpp::Node {
 
     msg.header.stamp = this->now();
     gimbal_state_pub->publish(msg);
-    RCLCPP_INFO(this->get_logger(),
-                "Receive Gimbal State: yaw = %.2f, pitch = %.2f, stamp: %.8f", msg.yaw,
-                msg.pitch, msg.header.stamp);
+    RCLCPP_INFO(
+        this->get_logger(),
+        "Receive Gimbal State: yaw = %.2f, pitch = %.2f, stamp: %d.%09u",
+        msg.yaw, msg.pitch, msg.header.stamp.sec, msg.header.stamp.nanosec);
   }
 
   //成员变量
