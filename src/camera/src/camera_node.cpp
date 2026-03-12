@@ -23,6 +23,10 @@ cameraNode::cameraNode() : Node("camera_node") {
   RCLCPP_INFO(this->get_logger(), "USB camera node started.");
 }
 
+cameraNode::~cameraNode()
+{
+};
+
 void cameraNode::declareParameters() {
   this->declare_parameter<std::string>("device", "");
   this->declare_parameter<int>("width", 640);
