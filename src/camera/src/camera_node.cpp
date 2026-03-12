@@ -9,14 +9,14 @@ cameraNode::cameraNode() : Node("camera_node") {
   declareParameters();
   getParameters();
 
-  img_pub = this->create_publisher<sensor_msgs::msg::Image>("image_raw", 10);
+  img_pub = this->create_publisher<sensor_msgs::msg::Image>("frame", 10);
 
   if (!openCamera()) {
     RCLCPP_ERROR(this->get_logger(), "Failed to open USB camera.");
     throw std::runtime_error("Failed to open camera");
   }
 
-  auto period = std::chrono::milliseconds(1000 / std::max(1, fps));
+  auto period = std::chrono::milliseconds(33);
   timer = this->create_wall_timer(period,
                                   std::bind(&cameraNode::timerCallback, this));
 
@@ -172,6 +172,11 @@ void cameraNode::timerCallback() {
     RCLCPP_WARN(this->get_logger(), "Not read frame");
     return;
   }
+
+  RCLCPP_INFO_THROTTLE(
+    this->get_logger(), *this->get_clock(), 5000,
+    "Publishing camera frames...");
+    
   auto stamp = this->now();
 
   auto msg =
@@ -180,3 +185,4 @@ void cameraNode::timerCallback() {
   msg->header.frame_id = frame_id;
   img_pub->publish(*msg);
 }  //定时器
+
