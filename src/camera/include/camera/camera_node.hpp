@@ -3,6 +3,7 @@
 #include <opencv2/opencv.hpp>
 #include <string>
 #include <vector>
+#include "std_msgs/msg/float32_multi_array.hpp"
 
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
@@ -40,7 +41,8 @@ class cameraNode : public rclcpp::Node {
 
   cv::VideoCapture cap;
 
-  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr img_pub;
+  // rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr img_pub;
+  rclcpp::Publisher<std_msgs::msg::Float32MultiArray>::SharedPtr data_pub;
 
   rclcpp::TimerBase::SharedPtr timer;
 };

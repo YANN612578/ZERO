@@ -1,4 +1,5 @@
 #include "camera/camera_node.hpp"
+#include "std_msgs/msg/float32_multi_array.hpp"
 
 #include "cv_bridge/cv_bridge.h"
 #include "rclcpp/rclcpp.hpp"
@@ -9,7 +10,7 @@ cameraNode::cameraNode() : Node("camera_node") {
   declareParameters();
   getParameters();
 
-  img_pub = this->create_publisher<sensor_msgs::msg::Image>("frame", 10);
+  data_pub = this->create_publisher<std_msgs::msg::Float32MultiArray>("frame", 10);
 
   if (!openCamera()) {
     RCLCPP_ERROR(this->get_logger(), "Failed to open USB camera.");
@@ -161,6 +162,31 @@ bool cameraNode::openCamera() {
               actual_contrast, actual_gain, actual_wb_temp, actual_saturation);
   return true;
 }  //判断是否打开相机
+// void cameraNode::timerCallback() {
+//   cv::Mat frame;
+//   if (!cap.read(frame)) {
+//     RCLCPP_WARN(this->get_logger(), "Failed to read frame");
+//     return;
+//   }
+
+//   if (frame.empty()) {
+//     RCLCPP_WARN(this->get_logger(), "Not read frame");
+//     return;
+//   }
+
+//   RCLCPP_INFO_THROTTLE(
+//     this->get_logger(), *this->get_clock(), 5000,
+//     "Publishing camera frames...");
+    
+//   auto stamp = this->now();
+
+//   auto msg =
+//       cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", frame).toImageMsg();
+//   msg->header.stamp = stamp;
+//   msg->header.frame_id = frame_id;
+//   img_pub->publish(*msg);
+// }  //定时器
+
 void cameraNode::timerCallback() {
   cv::Mat frame;
   if (!cap.read(frame)) {
@@ -173,16 +199,12 @@ void cameraNode::timerCallback() {
     return;
   }
 
-  RCLCPP_INFO_THROTTLE(
-    this->get_logger(), *this->get_clock(), 5000,
-    "Publishing camera frames...");
-    
-  auto stamp = this->now();
+  std_msgs::msg::Float32MultiArray msg;
+  msg.data = {
+      static_cast<float>(frame.cols),
+      static_cast<float>(frame.rows),
+      static_cast<float>(frame.channels())
+  };
 
-  auto msg =
-      cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", frame).toImageMsg();
-  msg->header.stamp = stamp;
-  msg->header.frame_id = frame_id;
-  img_pub->publish(*msg);
-}  //定时器
-
+  data_pub->publish(msg);
+}
