@@ -283,7 +283,7 @@ double SmallTracker::getThetaPre() const { return kf.statePre.at<float>(0); }
 
 void SmallTracker::fillStateFromFilter(double stamp, double dt,
                                        bool just_updated) {
-  // TODO:
+
   state.initialized = initialized;
   state.tracking = initialized;
   state.just_updated = just_updated;
